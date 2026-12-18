@@ -32,7 +32,7 @@ class RobosuiteInterface(MG_EnvInterface):
 
         # OSC control frame is a MuJoCo site - just retrieve its current pose
         return self.get_object_pose(
-            obj_name=self.env.robots[0].controller.eef_name, 
+            obj_name=self.env.robots[0].part_controllers["right"].ref_name, 
             obj_type="site",
         )
 
@@ -61,8 +61,8 @@ class RobosuiteInterface(MG_EnvInterface):
         curr_pos, curr_rot = PoseUtils.unmake_pose(curr_pose)
 
         # get maximum position and rotation action bounds
-        max_dpos = self.env.robots[0].controller.output_max[0]
-        max_drot = self.env.robots[0].controller.output_max[3]
+        max_dpos = self.env.robots[0].part_controllers["right"].output_max[0]
+        max_drot = self.env.robots[0].part_controllers["right"].output_max[3]
 
         if relative:
             # normalized delta position action
@@ -106,8 +106,8 @@ class RobosuiteInterface(MG_EnvInterface):
             target_rot = T.quat2mat(target_quat)
         else:
             # get maximum position and rotation action bounds
-            max_dpos = self.env.robots[0].controller.output_max[0]
-            max_drot = self.env.robots[0].controller.output_max[3]
+            max_dpos = self.env.robots[0].part_controllers["right"].output_max[0]
+            max_drot = self.env.robots[0].part_controllers["right"].output_max[3]
 
             # unscale actions
             delta_position = action[:3] * max_dpos

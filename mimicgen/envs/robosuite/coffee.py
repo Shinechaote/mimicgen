@@ -412,8 +412,8 @@ class Coffee(SingleArmEnv_MG):
             @sensor(modality=modality)
             def eef_control_frame_pose(obs_cache):
                 return T.make_pose(
-                    np.array(self.sim.data.site_xpos[self.sim.model.site_name2id(self.robots[0].controller.eef_name)]),
-                    np.array(self.sim.data.site_xmat[self.sim.model.site_name2id(self.robots[0].controller.eef_name)].reshape([3, 3])),
+                    np.array(self.sim.data.site_xpos[self.sim.model.site_name2id(self.robots[0].part_controllers["right"].ref_name)]),
+                    np.array(self.sim.data.site_xmat[self.sim.model.site_name2id(self.robots[0].part_controllers["right"].ref_name)].reshape([3, 3])),
                 ) if \
                     f"{pf}eef_pos" in obs_cache and f"{pf}eef_quat" in obs_cache else np.eye(4)
             sensors += [eef_control_frame_pose]

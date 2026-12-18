@@ -99,23 +99,11 @@ class BlenderObject(MujocoXMLObject):
         if os.path.exists(new_xml_path):
             os.remove(new_xml_path)
 
-    def _get_geoms(self, root, _parent=None):
-        """
-        Helper function to recursively search through element tree starting at @root and returns
-        a list of (parent, child) tuples where the child is a geom element
-
-        Args:
-            root (ET.Element): Root of xml element tree to start recursively searching through
-            _parent (ET.Element): Parent of the root element tree. Should not be used externally; only set
-                during the recursive call
-
-        Returns:
-            list: array of (parent, child) tuples where the child element is a geom type
-        """
-        geom_pairs = super(BlenderObject, self)._get_geoms(root=root, _parent=_parent)
+    def _get_object_subtree(self):
+        obj = super()._get_object_subtree()
 
         # modify geoms according to the attributes
-        for i, (parent, element) in enumerate(geom_pairs):
+        for element in obj.iter("geom"):
             element.set("solref", array_to_string(self.solref))
             element.set("solimp", array_to_string(self.solimp))
             element.set("density", str(self.density))
@@ -126,7 +114,7 @@ class BlenderObject(MujocoXMLObject):
             if (self.rgba is not None) and (element.get("group") == "1"):
                 element.set("rgba", array_to_string(self.rgba))
         
-        return geom_pairs
+        return obj
 
 
 class CoffeeMachinePodObject(MujocoXMLObject):
